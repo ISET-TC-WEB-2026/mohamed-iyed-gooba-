@@ -1,3 +1,5 @@
+const k=$("#cats");if(k)k.innerHTML=CATS.map(c=>`<a href="catalogue.html?cat=${c[0]}"><img src="images/${c[2]}" alt=""><span>${c[1]}</span></a>`).join("");
+const sel=$("#cat");if(sel)sel.innerHTML+=CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
 const v=$("#vedette");if(v)v.innerHTML=P.slice(0,4).map(carte).join("");
 const g=$("#grille");
 if(g){const q=$("#q"),c=$("#cat"),aff=()=>{const t=q.value.trim().toLowerCase(),l=P.filter(p=>(!c.value||p.cat==c.value)&&p.nom.toLowerCase().includes(t));g.innerHTML=l.map(carte).join("")||"<p>Aucun produit trouvé.</p>"};
