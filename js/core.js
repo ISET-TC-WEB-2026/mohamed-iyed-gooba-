@@ -25,7 +25,8 @@ function ecrire(p){localStorage.setItem("panier",JSON.stringify(p));badge()}
 function ajouter(id,q=1){const p=lire();p[id]=(p[id]||0)+q;ecrire(p)}
 function badge(){const b=$("#badge");if(b)b.textContent=Object.values(lire()).reduce((a,n)=>a+n,0)}
 const carte=p=>`<article class="carte"><a href="produit.html?id=${p.id}"><img src="images/${p.img}" alt="${p.nom}" loading="lazy"></a><h3>${p.nom}</h3><small>${p.w} · ${p.mat} · ${p.style}</small><p>${p.desc.split(". ")[0]}.</p><p class="prix">${fmt(p.prix)}</p><button data-id="${p.id}">Ajouter au panier</button></article>`;
-$("header").innerHTML=`<a href="index.html"><img src="images/01.jpg" alt="Gooba Lighting" class="logo"></a><nav><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="panier.html">Panier (<span id="badge">0</span>)</a></nav>`;
+const USER=(()=>{try{return JSON.parse(localStorage.getItem("session"))}catch(e){return null}})(),esc=t=>String(t).replace(/[<>&"]/g,c=>"&#"+c.charCodeAt(0)+";");
+$("header").innerHTML=`<a href="index.html"><img src="images/01.jpg" alt="Gooba Lighting" class="logo"></a><nav><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="panier.html">Panier (<span id="badge">0</span>)</a>${USER?`<a href="logout.html">Déconnexion (${esc(USER.prenom)})</a>`:`<a href="login.html">Connexion</a>`}</nav>`;
 $("footer").innerHTML=`<p>© 2026 Gooba Shop · <a href="mailto:iyed.goubaa07@gmail.com">iyed.goubaa07@gmail.com</a> · +216 50 224 870</p>`;
 badge();
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b){ajouter(+b.dataset.id);b.textContent="Ajouté ✓"}});

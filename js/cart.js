@@ -6,5 +6,5 @@ if(T){T.onchange=e=>{const i=e.target.dataset.q;if(i){const p=lire();p[i]=Math.m
 T.onclick=e=>{const i=e.target.dataset.s;if(i){const p=lire();delete p[i];ecrire(p);rendre()}};rendre()}
 const F=$("#cmd");
 if(F){const s=somme(),maj=()=>{const l=livr(s,F.livraison.value);$("#recap").textContent=`Sous-total ${fmt(s)} + livraison ${fmt(l)} = ${fmt(s+l)}`};
-F.onchange=maj;maj();
+F.onchange=maj;maj();if(USER){F.prenom.value=USER.prenom;F.nom.value=USER.nom;F.email.value=USER.email}
 F.onsubmit=e=>{e.preventDefault();if(!s)return alert("Votre panier est vide.");const n=F.prenom.value.replace(/</g,"&lt;");localStorage.removeItem("panier");badge();$("#recap").remove();F.outerHTML=`<p class="ok">Merci ${n} ! Votre commande n°${Date.now().toString().slice(-6)} est enregistrée (paiement fictif).</p>`}}
