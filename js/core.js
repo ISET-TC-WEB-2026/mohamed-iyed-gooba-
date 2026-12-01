@@ -3,10 +3,10 @@ const P=[
 ["Suspension Ruban","plafond",249,"pen1.jpg","18 W","Métal doré, silicone","Design","Boucle lumineuse élégante. Sa lumière enveloppante met en valeur un coin lecture ou une entrée."],
 ["Lampe Cristal","table",139,"tab.jpg","40 W","Laiton, cristal, tissu","Classique","Lampe de chevet raffinée. Pied en cristal facetté et abat-jour en tissu pour une ambiance chaleureuse."],
 ["Lampe Opale","table",99,"tab.jpg","25 W","Métal doré, tissu","Chic","Lampe de table lumineuse. Abat-jour liseré d'or et base lestée, parfaite pour un bureau ou une chambre."],
-["Applique Ondulée","applique",219,"03.png","12 W","Néon LED flexible","Contemporain","Trait de lumière mural. Ce néon flexible dessine une courbe douce derrière un lit ou un canapé."],
+["Applique Ondulée","applique",219,"03.jpg","12 W","Néon LED flexible","Contemporain","Trait de lumière mural. Ce néon flexible dessine une courbe douce derrière un lit ou un canapé."],
 ["Applique Cerf","applique",179,"bth.jpg","14 W","Laiton massif","Nordique","Applique de miroir en laiton. Bras orientable et bois de cerf décoratif pour la salle de bain."],
-["Applique Nuage","applique",459,"02.avif","30 W","Papier washi, métal","Artisanal","Sculpture lumineuse murale. Une pièce signature qui illumine un grand mur de sa lueur dorée."],
-["Applique Halo","applique",189,"03.png","10 W","Néon LED, silicone","Moderne","Cadre lumineux discret. Sa lumière indirecte crée une atmosphère apaisante."],
+["Applique Nuage","applique",459,"rm.jpg","30 W","Papier washi, métal","Artisanal","Sculpture lumineuse murale. Une pièce signature qui illumine un grand mur de sa lueur dorée."],
+["Applique Halo","applique",189,"03.jpg","10 W","Néon LED, silicone","Moderne","Cadre lumineux discret. Sa lumière indirecte crée une atmosphère apaisante."],
 ["Lampadaire Spots Couleur","sol",329,"floor-rgb.jpg","21 W","Métal noir, LED RVB","Moderne","Lampadaire à trois spots orientables. Ses LED changent de couleur pour créer l'ambiance d'un bureau ou d'un salon."],
 ["Lampadaire Bois LED","sol",269,"floor-wood.jpg","18 W","Chêne massif, LED","Scandinave","Colonne lumineuse en bois. Sa lumière douce et verticale réchauffe un coin salon."],
 ["Lampadaire d'Angle","sol",149,"corner.jpg","15 W","Aluminium, LED","Minimaliste","Barre lumineuse d'angle. Elle souligne un mur et agrandit visuellement la pièce."],
@@ -16,7 +16,7 @@ const P=[
 ["Lampe Globe Ambiance","chambre",89,"room-green.jpg","8 W","Verre opalin, bois","Contemporain","Globe lumineux de chevet. Sa lumière douce crée une ambiance apaisante pour dormir."],
 ["Trio de Suspensions","plafond",349,"ceiling.jpg","3 × 25 W","Noyer, verre ambré","Mid-century","Trois suspensions à ampoules à filament. Leur verre ambré diffuse une lumière dorée au-dessus d'une table."]
 ].map((a,i)=>({id:i+1,nom:a[0],cat:a[1],prix:a[2],img:a[3],w:a[4],mat:a[5],style:a[6],desc:a[7]}));
-const CATS=[["plafond","Plafonniers & suspensions","ceiling.jpg"],["sol","Lampadaires","floor-wood.jpg"],["lecture","Lampes de lecture","reading.jpg"],["chambre","Éclairage de chambre","star.jpg"],["table","Lampes de table","tab.jpg"],["applique","Appliques","03.png"]];
+const CATS=[["plafond","Plafonniers & suspensions","ceiling.jpg"],["sol","Lampadaires","floor-wood.jpg"],["lecture","Lampes de lecture","reading.jpg"],["chambre","Éclairage de chambre","star.jpg"],["table","Lampes de table","tab.jpg"],["applique","Appliques","03.jpg"]];
 const $=s=>document.querySelector(s),fmt=n=>n.toFixed(2).replace(".",",")+" TND",
 lire=()=>{try{return JSON.parse(localStorage.getItem("panier"))||{}}catch(e){return{}}},
 somme=()=>Object.entries(lire()).reduce((a,[i,q])=>a+P[i-1].prix*q,0),
